@@ -8,16 +8,16 @@ ifdef SANITIZE
 CFLAGS	+= -fsanitize=address,undefined,leak
 endif
 
-.PHONY: all clean stamp
-all: stamp $(PROGS)
+.PHONY: all clean force
+all: $(PROGS)
 
-obj/%: %.c $(OBJDIR) $(STAMP)
+obj/%: %.c $(STAMP) | $(OBJDIR)
 	$(CC) $(CFLAGS) -o $@ $<
 
 $(OBJDIR):
 	mkdir $@
 
-stamp:
+$(STAMP): force
 	echo $(CFLAGS) > $(STAMP).new
 	cmp -s $(STAMP) $(STAMP).new || cp $(STAMP).new $(STAMP)
 	rm $(STAMP).new
