@@ -5,20 +5,20 @@ CFLAGS	= -O2 -g -pedantic -Wall -Wextra -Werror
 STAMP	= .stamp
 
 ifdef SANITIZE
-CFLAGS	+= -fsanitize=address,undefined,leak
+CFLAGS	+= -fsanitize=address,undefined
 endif
 
 .PHONY: all clean force
 all: $(PROGS)
 
-obj/%: %.c $(STAMP) | $(OBJDIR)
+$(OBJDIR)/%: %.c $(STAMP) | $(OBJDIR)
 	$(CC) $(CFLAGS) -o $@ $<
 
 $(OBJDIR):
 	mkdir $@
 
 $(STAMP): force
-	echo $(CFLAGS) > $(STAMP).new
+	echo $(CC) $(CFLAGS) > $(STAMP).new
 	cmp -s $(STAMP) $(STAMP).new || cp $(STAMP).new $(STAMP)
 	rm $(STAMP).new
 
